@@ -206,6 +206,7 @@ const techStacks = [
 </Layout>
 
 <style>
+  @reference "../styles/base.css";
   /* ===== Hero Section ===== */
   #hero {
     @apply pb-8 pt-8;
@@ -214,7 +215,7 @@ const techStacks = [
     @apply flex items-center justify-between gap-2;
   }
   .role-badge {
-    @apply inline-flex items-center gap-2 rounded-full border border-skin-accent bg-skin-accent bg-opacity-10 px-3 py-1 font-code text-xs font-semibold tracking-wide text-skin-accent;
+    @apply inline-flex items-center gap-2 rounded-full border border-skin-accent bg-skin-accent/10 px-3 py-1 font-code text-xs font-semibold tracking-wide text-skin-accent;
   }
   .status-dot {
     @apply inline-block h-2 w-2 rounded-full bg-skin-accent;
@@ -240,10 +241,10 @@ const techStacks = [
     @apply rounded-lg border p-4 transition-colors;
   }
   .stack-card-highlight {
-    @apply border-skin-accent border-opacity-60 bg-skin-card bg-opacity-70;
+    @apply border-skin-accent/60 bg-skin-card/70;
   }
   .stack-card-default {
-    @apply border-skin-line bg-skin-card bg-opacity-40;
+    @apply border-skin-line bg-skin-card/40;
   }
   .stack-card-header {
     @apply mb-3 flex items-center justify-between gap-2;
@@ -263,7 +264,7 @@ const techStacks = [
 
   /* ===== Stats & Social Bar ===== */
   .stats-social-bar {
-    @apply flex flex-wrap items-center justify-between gap-3 rounded-lg border border-skin-line bg-skin-card bg-opacity-40 px-4 py-2.5;
+    @apply flex flex-wrap items-center justify-between gap-3 rounded-lg border border-skin-line bg-skin-card/40 px-4 py-2.5;
   }
   .stats-group {
     @apply flex flex-wrap items-center gap-2 font-code text-xs sm:text-sm;
