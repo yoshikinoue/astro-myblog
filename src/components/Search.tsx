@@ -124,10 +124,7 @@ export default function SearchBar() {
           </svg>
         </span>
         <input
-          className="block w-full rounded border border-skin-fill 
-        border-opacity-40 bg-skin-fill py-3 pl-10
-        pr-10 placeholder:italic placeholder:text-opacity-75
-        focus:border-skin-accent focus:outline-none"
+          className="block w-full rounded border border-skin-base/40 bg-skin-fill py-3 pr-10 pl-10 placeholder:text-skin-base/75 placeholder:italic focus:border-skin-accent focus:outline-none"
           placeholder="タイトルやタグで検索..."
           type="text"
           name="search"
@@ -141,7 +138,7 @@ export default function SearchBar() {
 
         {inputVal.length > 0 && (
           <button
-            className="absolute inset-y-0 right-0 mr-2 flex items-center p-1 text-skin-base opacity-75 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-skin-accent"
+            className="absolute inset-y-0 right-0 mr-2 flex items-center p-1 text-skin-base opacity-75 hover:opacity-100 focus:ring-2 focus:ring-skin-accent focus:outline-none"
             onClick={clearInput}
             aria-label="検索をクリア"
             type="button"
@@ -179,10 +176,10 @@ export default function SearchBar() {
               type="button"
               onClick={() => handleQuickFilter(tag)}
               aria-pressed={isActive}
-              className={`rounded border px-2.5 py-1 font-code text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-skin-accent ${
+              className={`rounded border px-2.5 py-1 font-code text-xs transition-colors focus-visible:ring-2 focus-visible:ring-skin-accent focus-visible:outline-none ${
                 isActive
                   ? "border-skin-accent bg-skin-accent text-skin-inverted"
-                  : "border-skin-line bg-skin-card bg-opacity-50 text-skin-base hover:border-skin-accent hover:text-skin-accent"
+                  : "border-skin-line bg-skin-card/50 text-skin-base hover:border-skin-accent hover:text-skin-accent"
               }`}
             >
               #{tag}
@@ -202,7 +199,9 @@ export default function SearchBar() {
           {searchList === null ? (
             <>検索インデックスを読み込み中…</>
           ) : (
-            <>「{inputVal}」の検索結果: {searchResults?.length}件</>
+            <>
+              「{inputVal}」の検索結果: {searchResults?.length}件
+            </>
           )}
         </div>
       )}
