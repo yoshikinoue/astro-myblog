@@ -22,7 +22,7 @@ TinaCMS を導入しており、Markdown ベースで快適に記事管理がで
 
 ### 前提条件
 
-- Node.js (v18 以上推奨)
+- Node.js (v22.23.4 以上推奨、.nvmrc 参照)
 - npm または yarn
 
 ### インストール
