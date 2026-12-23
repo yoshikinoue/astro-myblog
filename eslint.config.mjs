@@ -28,7 +28,7 @@ export default [
     },
   },
   {
-    files: ["**/*.cjs", "jampack.config.js"],
+    files: ["**/*.cjs"],
     languageOptions: {
       sourceType: "commonjs",
     },
