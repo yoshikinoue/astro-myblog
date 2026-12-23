@@ -23,7 +23,7 @@ try {
     // Using npx to ensure we use the local dependency
     console.log('Running jampack on ./dist...');
     execSync('npx jampack ./dist', { stdio: 'inherit' });
-} catch (error) {
+} catch {
     console.error('Jampack execution failed.');
     // We don't throw here to ensure we restore the admin directory
     process.exitCode = 1;
