@@ -2,6 +2,7 @@ import satori, { type SatoriOptions } from "satori";
 import { SITE } from "@config";
 import { writeFile } from "node:fs/promises";
 import { Resvg } from "@resvg/resvg-js";
+import sharp from "sharp";
 import { safeFilename } from "./safeFilename";
 
 const fetchFonts = async () => {
@@ -140,7 +141,9 @@ const generateOgImage = async (mytext = SITE.title) => {
   if (import.meta.env.MODE === "production") {
     const resvg = new Resvg(svg);
     const pngData = resvg.render();
-    const pngBuffer = pngData.asPng();
+    const pngBuffer = await sharp(pngData.asPng())
+      .png({ compressionLevel: 9, palette: true })
+      .toBuffer();
     const filename = safeFilename(mytext);
 
     await writeFile(`./dist/${filename}.png`, pngBuffer);

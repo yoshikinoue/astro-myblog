@@ -26,7 +26,7 @@ export default defineConfig({
       ],
     },
     optimizeDeps: {
-      exclude: ["@resvg/resvg-js"],
+      exclude: ["@resvg/resvg-js", "sharp"],
     },
   },
   prefetch: true,
